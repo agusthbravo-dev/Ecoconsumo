@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Consumo - Agregar producto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="pantalla">
+
+        <header class="cabecera">
+            <div class="nuevo-volver">
+                <a href="vender.html" class="nuevo-atras" aria-label="Volver">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 12H5M11 5l-7 7 7 7" />
+                    </svg>
+                </a>
+                <h1 class="nuevo-titulo">agregar producto</h1>
+            </div>
+
+            <a href="perfil.html" class="perfil perfil-chico" aria-label="Mi perfil">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#1b8a3e" stroke-width="9" stroke-linecap="round"
+                    aria-hidden="true">
+                    <circle cx="50" cy="36" r="14" />
+                    <path d="M18 84c0-18 14-28 32-28s32 10 32 28" />
+                </svg>
+            </a>
+        </header>
+
+        <form class="nuevo-form" action="vender.html">
+
+            <h2 class="nuevo-imagen-titulo">imagen del producto</h2>
+
+            <label class="nuevo-foto" for="foto">
+                <span class="nuevo-foto-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#8a8a8a" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8h3l1.5-2h7L17 8h3v11H4z" />
+                        <circle cx="12" cy="13" r="3.5" />
+                    </svg>
+                </span>
+                <span class="nuevo-foto-texto">Toca para subir foto</span>
+                <span class="nuevo-foto-formato">(JPG,PNG,Max 5MB)</span>
+                <input type="file" id="foto" name="foto" accept="image/png, image/jpeg" class="nuevo-foto-input">
+            </label>
+
+            <div class="nuevo-campo">
+                <label for="nombre">Nombre de producto</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Nombre de venta" class="nuevo-ancho-grande">
+            </div>
+
+            <div class="nuevo-campo">
+                <label for="descripcion">Descripcion</label>
+                <input type="text" id="descripcion" name="descripcion" placeholder="Descripcion de venta"
+                    class="nuevo-ancho-grande">
+            </div>
+
+            <div class="nuevo-campo">
+                <label for="elaboracion">Fecha de elaboración(Dia que se hizo)</label>
+                <input type="text" id="elaboracion" name="elaboracion" placeholder="Dia/Mes/Año"
+                    class="nuevo-ancho-medio">
+            </div>
+
+            <div class="nuevo-campo">
+                <label for="vencimiento">Fecha de vencimiento</label>
+                <input type="text" id="vencimiento" name="vencimiento" placeholder="Dia/Mes/Año/Hora"
+                    class="nuevo-ancho-medio" aria-describedby="aviso-fecha">
+                <p class="nuevo-aviso" id="aviso-fecha">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path d="M12 3 2 21h20z" fill="#f08a1c" />
+                        <path d="M12 10v5" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="12" cy="18" r="1.2" fill="#fff" />
+                    </svg>
+                    Debe de ser posterior a la fecha de elaboracion!!
+                </p>
+            </div>
+
+            <div class="nuevo-campo">
+                <label for="precio">Precio</label>
+                <input type="text" id="precio" name="precio" placeholder="$ Precio" inputmode="numeric"
+                    class="nuevo-ancho-chico">
+            </div>
+
+            <div class="nuevo-campo">
+                <label for="stock">Cantidad/Stock</label>
+                <input type="text" id="stock" name="stock" placeholder="-Stock" inputmode="numeric"
+                    class="nuevo-ancho-chico">
+            </div>
+
+            <a href="publicadoextito.html" class="nuevo-publicar">Publicar</a>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Consumo - Formas de pago</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Merriweather:wght@400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="pantalla">
+
+        <header class="cabecera">
+            <div class="marca">
+                <span class="marca-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z" />
+                        <path d="M5 19c3-5 6-8 10-10" />
+                    </svg>
+                </span>
+                <span class="marca-nombre">Eco Consumo</span>
+            </div>
+
+            <a href="perfil.html" class="perfil" aria-label="Mi perfil">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#1b8a3e" stroke-width="9" stroke-linecap="round"
+                    aria-hidden="true">
+                    <circle cx="50" cy="36" r="14" />
+                    <path d="M18 84c0-18 14-28 32-28s32 10 32 28" />
+                </svg>
+            </a>
+        </header>
+
+        <h1 class="pagos-titulo" id="titulo-pagos">Formas De Pago</h1>
+
+        <form class="pagos-form" action="comprar.html">
+
+            <div class="pagos-opciones" role="radiogroup" aria-labelledby="titulo-pagos">
+
+                <div class="pagos-opcion">
+                    <label class="pagos-barra">
+                        <input type="radio" name="pago" value="tarjeta" class="pagos-radio" required>
+                        <span class="pagos-circulo" aria-hidden="true"></span>
+                        <span class="pagos-texto">Tarjeta de crédito/débito</span>
+                    </label>
+                </div>
+
+                <div class="pagos-opcion">
+                    <label class="pagos-barra">
+                        <input type="radio" name="pago" value="billetera" class="pagos-radio">
+                        <span class="pagos-circulo" aria-hidden="true"></span>
+                        <span class="pagos-texto">Billeteras virtuales</span>
+                    </label>
+                </div>
+
+                <div class="pagos-opcion">
+                    <label class="pagos-barra">
+                        <input type="radio" name="pago" value="efectivo" class="pagos-radio"
+                            aria-describedby="nota-efectivo">
+                        <span class="pagos-circulo" aria-hidden="true"></span>
+                        <span class="pagos-texto">Efectivo</span>
+                    </label>
+                    <p class="pagos-nota" id="nota-efectivo">(Yendo al local o cajero automático)</p>
+                </div>
+
+                <div class="pagos-opcion">
+                    <label class="pagos-barra">
+                        <input type="radio" name="pago" value="qr" class="pagos-radio" aria-describedby="nota-qr">
+                        <span class="pagos-circulo" aria-hidden="true"></span>
+                        <span class="pagos-texto">QR</span>
+                    </label>
+                    <p class="pagos-nota" id="nota-qr">(Yendo únicamente al local)</p>
+                </div>
+
+            </div>
+
+            <p class="pagos-seguro">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#111" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="11" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+                Pago 100% seguro | sus datos son totalmente privados
+            </p>
+
+            <a href="pagoexitoso.html" class="pagos-confirmar">Confirmar y pagar</a>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
