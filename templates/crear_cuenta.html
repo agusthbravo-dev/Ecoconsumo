@@ -5,15 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eco Consumo - Crear cuenta</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-  
     <svg class="sprite" aria-hidden="true">
         <symbol id="persona" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9"
             stroke-linecap="round">
@@ -45,6 +46,7 @@
                         <use href="#persona" />
                     </svg>
                 </div>
+
                 <label class="foto-agregar" for="inputFoto" aria-label="Cargar foto">+</label>
             </div>
 
@@ -60,33 +62,61 @@
             <p class="disenos-titulo">Seleccioná uno de nuestros diseños</p>
 
             <div class="disenos">
-                <label class="diseno"><input type="radio" name="diseno"><span class="d1"><svg>
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d1"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
-                <label class="diseno"><input type="radio" name="diseno"><span class="d2"><svg>
+                        </svg></span>
+                </label>
+
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d2"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
-                <label class="diseno"><input type="radio" name="diseno"><span class="d3"><svg>
+                        </svg></span>
+                </label>
+
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d3"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
-                <label class="diseno"><input type="radio" name="diseno"><span class="d4"><svg>
+                        </svg></span>
+                </label>
+
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d4"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
-                <label class="diseno"><input type="radio" name="diseno"><span class="d5"><svg>
+                        </svg></span>
+                </label>
+
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d5"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
-                <label class="diseno"><input type="radio" name="diseno"><span class="d6"><svg>
+                        </svg></span>
+                </label>
+
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d6"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
-                <label class="diseno"><input type="radio" name="diseno"><span class="d7"><svg>
+                        </svg></span>
+                </label>
+
+                <label class="diseno">
+                    <input type="radio" name="diseno">
+                    <span class="d7"><svg>
                             <use href="#persona" />
-                        </svg></span></label>
+                        </svg></span>
+                </label>
             </div>
         </section>
 
         <nav class="navegacion">
-            <a href="index.html" class="boton-nav boton-atras">← Atrás</a>
-            <a href="crear_cuenta2.html" class="boton-nav boton-siguiente">Siguiente →</a>
+            <a href="{{ url_for('inicio') }}" class="boton-nav boton-atras">← Atrás</a>
+
+            <a href="{{ url_for('datos_cuenta') }}" class="boton-nav boton-siguiente">Siguiente →</a>
         </nav>
 
     </main>
@@ -96,30 +126,44 @@
         const inputFoto = document.getElementById("inputFoto");
         const disenos = document.querySelectorAll('input[name="diseno"]');
 
-        
         disenos.forEach(function (radio) {
             radio.addEventListener("change", function () {
                 const estilo = getComputedStyle(radio.nextElementSibling);
-                circulo.style.setProperty("--fondo", estilo.getPropertyValue("--fondo"));
-                circulo.style.setProperty("--trazo", estilo.getPropertyValue("--trazo"));
+
+                circulo.style.setProperty(
+                    "--fondo",
+                    estilo.getPropertyValue("--fondo")
+                );
+
+                circulo.style.setProperty(
+                    "--trazo",
+                    estilo.getPropertyValue("--trazo")
+                );
+
                 const foto = circulo.querySelector("img");
                 if (foto) foto.remove();
+
                 inputFoto.value = "";
             });
         });
 
-       
         inputFoto.addEventListener("change", function () {
             const archivo = inputFoto.files[0];
             if (!archivo) return;
+
             let foto = circulo.querySelector("img");
+
             if (!foto) {
                 foto = document.createElement("img");
                 foto.alt = "Tu foto de perfil";
                 circulo.appendChild(foto);
             }
+
             foto.src = URL.createObjectURL(archivo);
-            disenos.forEach(function (radio) { radio.checked = false; });
+
+            disenos.forEach(function (radio) {
+                radio.checked = false;
+            });
         });
     </script>
 

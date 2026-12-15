@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eco Consumo - Ingreso</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -26,10 +28,17 @@
             <span class="marca-nombre">Eco Consumo</span>
         </header>
 
-        <form class="paso paso-login" action="principal.html">
+        <form class="paso paso-login" action="{{ url_for('accede') }}" method="POST">
+
             <p class="login-etiqueta">INGRESO</p>
             <h1 class="login-titulo">Accedé a<br>tu cuenta</h1>
             <p class="login-saludo">Qué bueno volver a verte.</p>
+
+            {% with mensajes = get_flashed_messages() %}
+            {% for mensaje in mensajes %}
+            <p>{{ mensaje }}</p>
+            {% endfor %}
+            {% endwith %}
 
             <div class="campo campo-login">
                 <label for="usuario">Mail o usuario</label>
@@ -39,9 +48,11 @@
 
             <div class="campo campo-login">
                 <label for="clave">Contraseña</label>
+
                 <div class="clave-caja">
                     <input type="password" id="clave" name="clave" placeholder="colocá tu contraseña"
                         autocomplete="current-password" required>
+
                     <button type="button" class="clave-ojo" id="verClave" aria-label="Mostrar contraseña">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -52,12 +63,14 @@
                 </div>
             </div>
 
-            <a href="" class="login-olvido">¿Olvidaste tu contraseña?</a>
+            <a href="#" class="login-olvido">¿Olvidaste tu contraseña?</a>
 
             <div class="navegacion">
-                <a href="index.html" class="boton-nav boton-atras">← Atrás</a>
-                <a href="volver_a_verte.html" class="boton-nav boton-siguiente">Siguiente →</a>
+                <a href="{{ url_for('inicio') }}" class="boton-nav boton-atras">← Atrás</a>
+
+                <button type="submit" class="boton-nav boton-siguiente">Siguiente →</button>
             </div>
+
         </form>
 
     </main>
@@ -69,7 +82,10 @@
         ojo.addEventListener("click", function () {
             const oculta = clave.type === "password";
             clave.type = oculta ? "text" : "password";
-            ojo.setAttribute("aria-label", oculta ? "Ocultar contraseña" : "Mostrar contraseña");
+            ojo.setAttribute(
+                "aria-label",
+                oculta ? "Ocultar contraseña" : "Mostrar contraseña"
+            );
         });
     </script>
 

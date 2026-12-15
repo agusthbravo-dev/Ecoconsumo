@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -8,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -26,7 +27,8 @@
             <span class="marca-nombre">Eco Consumo</span>
         </header>
 
-        <form class="paso paso-datos" action="crear_cuenta.html">
+        <form class="paso paso-datos" method="POST" action="{{ url_for('guardar_cuenta') }}">
+
             <p class="paso-numero">PASO 2 DE 2</p>
             <h1 class="paso-titulo">Contanos<br>sobre vos</h1>
             <p class="paso-subtitulo">Como segundo paso, completá tus datos.</p>
@@ -60,9 +62,9 @@
             <div class="campo campo-clave">
                 <label for="clave">Crea tu contraseña</label>
                 <input type="password" id="clave" name="clave" autocomplete="new-password"
-                    pattern="(?=.*\d)(?=.*[A-Z]).+"
-                    title="Debe tener al menos 1 número y 1 mayúscula" required>
+                    pattern="(?=.*\d)(?=.*[A-Z]).+" title="Debe tener al menos 1 número y 1 mayúscula" required>
             </div>
+
             <p class="ayuda-clave">
                 <span aria-hidden="true">🔑</span>
                 Contraseña segura: 1 número (mínimo) y 1 mayúscula (mínimo).
@@ -76,10 +78,10 @@
             <div class="navegacion navegacion-derecha">
                 <button type="submit" class="boton-nav boton-siguiente">Siguiente →</button>
             </div>
+
         </form>
 
     </main>
 
 </body>
-
 </html>

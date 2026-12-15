@@ -1,14 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eco Consumo - Cuenta creada</title>
+    <title>Eco Consumo</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -26,16 +29,28 @@
             <span class="marca-nombre">Eco Consumo</span>
         </header>
 
-        <section class="exito">
-            <h1 class="exito-titulo">¡Tu cuenta ha sido creada con éxito!</h1>
+        <section class="bienvenida">
+            <p class="lema">tu consumo puede cambiar el mundo</p>
+            <h1 class="titulo">¡Comencemos!</h1>
+
+            <div class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="#1b8a3e" stroke-width="9" stroke-linecap="round">
+                    <circle cx="50" cy="36" r="14" />
+                    <path d="M18 84c0-18 14-28 32-28s32 10 32 28" />
+                </svg>
+            </div>
+
+            <div class="botones">
+                <a href="accede.html" class="boton boton-principal">Iniciar sesión</a>
+                <a href="{{ url_for('crear_cuenta_pagina') }}" class="boton boton-secundario">Crear cuenta</a>
+            </div>
         </section>
 
-        <nav class="navegacion navegacion-derecha">
-            <a href=".html" class="boton-nav boton-siguiente">Siguiente →</a>
-        </nav>
+        <footer class="pie">
+            <p>Elegí mejor. Reutilizá. Compartí.</p>
+        </footer>
 
     </main>
 
 </body>
-
 </html>
